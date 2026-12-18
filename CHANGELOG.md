@@ -1,6 +1,42 @@
 # Changelog
 
 
+## v0.3.9
+
+[compare changes](https://github.com/NamesMT/shash/compare/v0.3.8...v0.3.9)
+
+### 🩹 Fixes
+
+- **release:** Validate canonical versions and order prereleases with semver ([f257ee6](https://github.com/NamesMT/shash/commit/f257ee6))
+- **release:** Validate notes before pushing the commit and tag atomically ([5c544ab](https://github.com/NamesMT/shash/commit/5c544ab))
+- Build distribution files for clean npm and pnpm packs ([56ee8eb](https://github.com/NamesMT/shash/commit/56ee8eb))
+- Mark GitHub prereleases and publish them to npm next ([477aa2c](https://github.com/NamesMT/shash/commit/477aa2c))
+
+### 📖 Documentation
+
+- Add the working-method, conciseness and user-docs rules ([ba9b847](https://github.com/NamesMT/shash/commit/ba9b847))
+- Fix an invented command in AGENTS.md ([4d8051e](https://github.com/NamesMT/shash/commit/4d8051e))
+- Make the README rule a preference, not a false description ([2517010](https://github.com/NamesMT/shash/commit/2517010))
+- Add the three-tier docs convention ([125ab30](https://github.com/NamesMT/shash/commit/125ab30))
+- **agent:** Canonical section names and order, and the method inline ([cb2b1f0](https://github.com/NamesMT/shash/commit/cb2b1f0))
+- **agents:** Bound code-comment length, not just its topic ([a015fa0](https://github.com/NamesMT/shash/commit/a015fa0))
+- Re-baseline agent docs onto canonical blocks ([4706432](https://github.com/NamesMT/shash/commit/4706432))
+
+### 🏡 Chore
+
+- **devcontainer:** Migrate pnpm store mount to XDG ~/.local/share/pnpm ([cac5e0b](https://github.com/NamesMT/shash/commit/cac5e0b))
+- Upgrade TypeScript, Vitest and Vite and load source exports in the playground ([666e69d](https://github.com/NamesMT/shash/commit/666e69d))
+
+### ✅ Tests
+
+- **release:** Distinguish invalid versions from non-increasing updates ([6398d2d](https://github.com/NamesMT/shash/commit/6398d2d))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+- Codex
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+
 ## v0.3.8
 
 [compare changes](https://github.com/NamesMT/shash/compare/v0.3.7...v0.3.8)
