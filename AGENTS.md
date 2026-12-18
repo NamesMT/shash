@@ -110,4 +110,4 @@ tag on the runner. One-time trusted-publisher setup is in `release.yml`'s header
   global; that is why `engines.node` is `>=22`.
 - `id` never enters the digest — `_getHash` hashes `${statefulSalt}${salt}${partition}`; `id` only selects the stored salt.
 - `getExistHash` resolves to `undefined` when no salt exists; `verifyExistHash` throws `Hash mismatch` for both a missing and a mismatched key.
-- `dist/` is gitignored and rebuilt by `prepublishOnly` before any publish.
+- `dist/` is gitignored and rebuilt by `prepack` before packing or publishing.
