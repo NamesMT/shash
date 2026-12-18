@@ -41,7 +41,7 @@ pnpm run dev             # alias of `pnpm run watch`
   `validParams`; tests import the source via `#src/*`.
 - `test/index.test.ts` — the only test file, backed by `test/utils/storage/memory.ts`.
 - `exports`/`main`/`module`/`types` point at `dist/`, `source` at `src/index.ts`.
-- `playground/` — private pnpm workspace package (Vite + nodemon) using the lib via `workspace:^`.
+- `playground/` — private Vite workspace. Run `pnpm --filter playground dev` to inspect the live TypeScript exports without building dist.
 - `test.yml` tests pushes/PRs on Node 22 (+ Codecov); `release.yml` is the manual release on Node 24.
 
 ## Conventions

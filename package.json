@@ -27,14 +27,14 @@
     "esm"
   ],
   "sideEffects": false,
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs"
     }
-  },
-  "imports": {
-    "#src/*": "./src/*"
   },
   "source": "./src/index.ts",
   "main": "./dist/index.mjs",
@@ -61,17 +61,17 @@
     "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^2.27.3",
+    "@antfu/eslint-config": "^5.4.1",
     "@types/node": "^20.19.43",
-    "@vitest/coverage-v8": "^2.1.9",
-    "eslint": "^9.39.2",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9.39.5",
     "lint-staged": "^15.5.2",
     "semver": "^7.8.6",
     "simple-git-hooks": "^2.14.0",
-    "tsdown": "^0.23.0",
-    "tsx": "^4.23.13",
-    "typescript": "^5.9.3",
-    "vitest": "^2.1.9"
+    "tsdown": "^0.23.10",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"
