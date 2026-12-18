@@ -63,7 +63,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^5.4.1",
     "@types/node": "^20.19.43",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
     "lint-staged": "^15.5.2",
     "semver": "^7.8.6",
@@ -71,7 +71,7 @@
     "tsdown": "^0.23.10",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"
