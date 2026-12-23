@@ -2,7 +2,7 @@
  * @module SHash
  */
 
-import { validParams } from './utils'
+import { safeEqual, validParams } from './utils'
 
 export interface SHashStorageInterface<I = string> {
   /**
@@ -77,7 +77,7 @@ export class SHash<I = string> {
    */
   verifyHash = async (salt: string, partition: string, id: I, key: string) => {
     const hash = await this.getExistHash(salt, partition, id)
-    if (hash === undefined || hash !== key)
+    if (hash === undefined || !safeEqual(hash, key))
       throw new Error('Hash mismatch')
   }
 
@@ -88,7 +88,7 @@ export class SHash<I = string> {
    */
   verifyExistHash = async (salt: string, partition: string, id: I, key: string) => {
     const hash = await this.getExistHash(salt, partition, id)
-    if (!hash || hash !== key)
+    if (!hash || !safeEqual(hash, key))
       throw new Error('Hash mismatch')
   }
 

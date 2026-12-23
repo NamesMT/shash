@@ -65,6 +65,16 @@ describe('reads', () => {
     const { getHash, verifyHash } = new SHash(new MemoryStorage(), () => '')
     await expect(verifyHash('app', 'p', 'id', await getHash('app', 'p', 'id'))).resolves.toBeUndefined()
   })
+
+  it('compares the whole key', async () => {
+    const { getHash, verifyHash, verifyExistHash } = new SHash(new MemoryStorage(), hasher)
+    const key = await getHash('app', 'p', 'id')
+    for (const wrong of ['', key.slice(0, -1), `${key}x`, `x${key.slice(1)}`, `${key.slice(0, -1)}x`, undefined as any]) {
+      await expect(verifyHash('app', 'p', 'id', wrong)).rejects.toThrowError('Hash mismatch')
+      await expect(verifyExistHash('app', 'p', 'id', wrong)).rejects.toThrowError('Hash mismatch')
+    }
+    await expect(verifyHash('app', 'p', 'id', key)).resolves.toBeUndefined()
+  })
 })
 
 describe('salt creation', () => {
