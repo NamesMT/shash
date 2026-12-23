@@ -2,7 +2,7 @@
   "name": "@namesmt/shash",
   "type": "module",
   "version": "0.3.10",
-  "packageManager": "pnpm@12.4.1",
+  "packageManager": "pnpm@12.30.1",
   "description": "SHash is a collection of helpers to implement a hash secret with multiple layers of security",
   "author": "NamesMT <dangquoctrung123@gmail.com>",
   "license": "MIT",
