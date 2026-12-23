@@ -8,4 +8,6 @@ allowBuilds:
   esbuild: true
   simple-git-hooks: true
   unrs-resolver: true
-minimumReleaseAge: 0
+# New versions wait a day (pnpm default), except our own packages.
+minimumReleaseAgeExclude:
+  - '@namesmt/*'
