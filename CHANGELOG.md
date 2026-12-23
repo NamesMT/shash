@@ -1,6 +1,35 @@
 # Changelog
 
 
+## v0.3.10
+
+[compare changes](https://github.com/NamesMT/shash/compare/v0.3.9...v0.3.10)
+
+### 🩹 Fixes
+
+- Stop verifyHash from creating or replacing salts ([485c760](https://github.com/NamesMT/shash/commit/485c760))
+- Throw when a new salt cannot be read back instead of hashing "undefined" ([e94283e](https://github.com/NamesMT/shash/commit/e94283e))
+- Create one salt for concurrent first calls and support atomic storage ([3490751](https://github.com/NamesMT/shash/commit/3490751))
+- Compare hashes without revealing where they differ ([578e7be](https://github.com/NamesMT/shash/commit/578e7be))
+
+### 📖 Documentation
+
+- Require a checked app salt and rule out passwords ([756eb4d](https://github.com/NamesMT/shash/commit/756eb4d))
+
+### ✅ Tests
+
+- Pin hashes made by published versions ([64488c9](https://github.com/NamesMT/shash/commit/64488c9))
+
+### 🤖 CI
+
+- Check npm provenance metadata and support guarded publish-only retries ([189adce](https://github.com/NamesMT/shash/commit/189adce))
+- Update Node actions and limit checkout credentials to read-only fetches ([0a2b209](https://github.com/NamesMT/shash/commit/0a2b209))
+
+### ❤️ Contributors
+
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## v0.3.9
 
 [compare changes](https://github.com/NamesMT/shash/compare/v0.3.8...v0.3.9)
