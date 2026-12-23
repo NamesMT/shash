@@ -1,0 +1,96 @@
+[
+  {
+    "shash": "0.3.5",
+    "appSalt": "app-secret",
+    "partition": "tokens",
+    "id": "alice",
+    "storedSalt": "1798047419405.164",
+    "hash": "ddf3a503ae086ab1a2e857243b85764d04234729cf362c9f833b7c1af7dd0a26"
+  },
+  {
+    "shash": "0.3.5",
+    "appSalt": "bí-mật🔑",
+    "partition": "người dùng",
+    "id": "x#y|z",
+    "storedSalt": "1798047419406.906",
+    "hash": "17d4309055f4dc41bfbc527c70e074aa5048f0a283e487452190c5b5ccc2c60e"
+  },
+  {
+    "shash": "0.3.5",
+    "appSalt": "saltedundefined",
+    "partition": "tokens",
+    "id": "env-was-missing",
+    "storedSalt": "1798047419406.318",
+    "hash": "f5951a3a830502e7d7bec5c2382eca6029895637dd2485db01a72ecf26b9e096"
+  },
+  {
+    "shash": "0.3.5",
+    "appSalt": "",
+    "partition": "tokens",
+    "id": "empty-app-salt",
+    "storedSalt": "1798047419406.4363",
+    "hash": "114470a3414a6daadb58a06e37a29636be5aaa2c8211a3c9b991cdcff793d3fb"
+  },
+  {
+    "shash": "0.3.5",
+    "partition": "tokens",
+    "id": "undefined-app-salt",
+    "storedSalt": "1798047419407.649",
+    "hash": "a0c18fbc47e2a722cab6d9a4b8b42d574e58dc9c23fc95086db4aed5cf84f6ec"
+  },
+  {
+    "shash": "0.3.5",
+    "appSalt": "app-secret",
+    "partition": "tokens",
+    "id": 42,
+    "storedSalt": "1798047419407.8398",
+    "hash": "915ec7191001ed344171537d3c14688f0c57b782859481478dbf67e699064997"
+  },
+  {
+    "shash": "0.3.9",
+    "appSalt": "app-secret",
+    "partition": "tokens",
+    "id": "alice",
+    "storedSalt": "b65ece36-2f94-42a2-8f80-9bb2cafdfddf",
+    "hash": "fb9b2ebc18ec9a0c747611ceecba256490f774426f415163e59cb1fe2f819f9a"
+  },
+  {
+    "shash": "0.3.9",
+    "appSalt": "bí-mật🔑",
+    "partition": "người dùng",
+    "id": "x#y|z",
+    "storedSalt": "ddf6b1ae-f26e-47e9-8879-0d15fe424103",
+    "hash": "eea13944ae3b6e4ed4f3b6c41d0e57b6e0afa55927c8677a3931899c9a097eb3"
+  },
+  {
+    "shash": "0.3.9",
+    "appSalt": "saltedundefined",
+    "partition": "tokens",
+    "id": "env-was-missing",
+    "storedSalt": "ef427744-10ec-4857-873b-b5d3a3b3d75a",
+    "hash": "1cefb561307b66bf22948a3aec977abc63cece1503edde6394811d32a02c6da0"
+  },
+  {
+    "shash": "0.3.9",
+    "appSalt": "",
+    "partition": "tokens",
+    "id": "empty-app-salt",
+    "storedSalt": "a39233da-fc00-457f-9f2b-704509cc79d6",
+    "hash": "7b840bebd96299f6f722a20fb70b02833c48f877d62ea869a3c0453bc6cdac60"
+  },
+  {
+    "shash": "0.3.9",
+    "partition": "tokens",
+    "id": "undefined-app-salt",
+    "storedSalt": "8f6ba22d-6e8f-4fae-8a5a-70abbef80588",
+    "hash": "1b1c50762e0b1f4b117c296a4a89690441d56d348a8c79542651d938fe8de134"
+  },
+  {
+    "shash": "0.3.9",
+    "appSalt": "app-secret",
+    "partition": "tokens",
+    "id": 42,
+    "storedSalt": "4c2d4b6d-73f5-4d5b-945e-870bc0c93198",
+    "hash": "548dafab738d3ae39ca41c371ebca61ba50aae46e51f579a24482d050ab69861"
+  }
+]
