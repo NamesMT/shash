@@ -15,3 +15,17 @@ export function validParams(paramsMap: Record<string, any>) {
     }
   }
 }
+
+/**
+ * Best-effort constant-time comparison: the time does not depend on where the strings differ.
+ */
+export function safeEqual(a: string, b: string) {
+  if (typeof a !== 'string' || typeof b !== 'string')
+    return a === b
+
+  let diff = a.length ^ b.length
+  for (let i = 0; i < a.length; i++)
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+
+  return diff === 0
+}
