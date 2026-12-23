@@ -41,14 +41,14 @@ export class SHash<I = string> {
   }
 
   /**
-   * Get hash of the given partition and id, then verify it with the given key.  
-   * Will create the hash if it does not exist.
+   * Get existing hash of the given partition and id, then verify it with the given key.  
+   * Never creates a salt.
    * 
-   * Throws when the hash does not match the given key.
+   * Throws when the hash does not exist or does not match the given key.
    */
   verifyHash = async (salt: string, partition: string, id: I, key: string) => {
-    const hash = await this.getHash(salt, partition, id)
-    if (hash !== key)
+    const hash = await this.getExistHash(salt, partition, id)
+    if (hash === undefined || hash !== key)
       throw new Error('Hash mismatch')
   }
 
