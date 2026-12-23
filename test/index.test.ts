@@ -33,9 +33,9 @@ describe('basic tests', () => {
     await expect(helper.cleanSalt('partition', 'id')).resolves.toBeUndefined()
     await expect(helper.getExistHash('salt', 'partition', 'id')).resolves.toBeUndefined()
 
-    // verifyHash create check
+    // verifyHash does not create
     await expect(helper.verifyHash('salt', 'partition', 'idc', 'saltpartitionhola')).rejects.toThrowError()
-    await expect(helper.getExistHash('salt', 'partition', 'idc')).resolves.toContain('saltpartitionhola')
+    await expect(helper.getExistHash('salt', 'partition', 'idc')).resolves.toBeUndefined()
 
     // validateParams check
     // @ts-expect-error params should be strings
@@ -63,9 +63,9 @@ describe('basic tests', () => {
     await expect(cleanSalt('partition', 'id')).resolves.toBeUndefined()
     await expect(getExistHash('salt', 'partition', 'id')).resolves.toBeUndefined()
 
-    // verifyHash create check
+    // verifyHash does not create
     await expect(verifyHash('salt', 'partition', 'idc', 'saltpartitionhola')).rejects.toThrowError()
-    await expect(getExistHash('salt', 'partition', 'idc')).resolves.toContain('saltpartitionhola')
+    await expect(getExistHash('salt', 'partition', 'idc')).resolves.toBeUndefined()
 
     // validateParams check
     // @ts-expect-error params should be strings
