@@ -30,3 +30,27 @@ describe('reads', () => {
     await expect(verifyHash('app', 'p', 'id', await getHash('app', 'p', 'id'))).resolves.toBeUndefined()
   })
 })
+
+describe('salt creation', () => {
+  it('throws instead of hashing "undefined" when the new salt cannot be read back', async () => {
+    const inputs: string[] = []
+    const { getHash } = new SHash({ getSalt: async () => undefined, setSalt: async () => {} }, (input) => {
+      inputs.push(input)
+      return input
+    })
+    await expect(getHash('app', 'p', 'id')).rejects.toThrowError('Salt could not be read back')
+    expect(inputs).toEqual([])
+  })
+})
+
+describe('storage that never returned its salts', () => {
+  it.each([[undefined, 'undefined'], [null, 'null'], ['', '']])('getSalt returning %j: fails loudly, and the README recipe still reads old hashes', async (returned, text) => {
+    // Published versions hashed whatever getSalt returned.
+    const oldHash = hasher(`${returned}appp`)
+    const { getHash } = new SHash({ getSalt: async () => returned as any, setSalt: async () => {} }, hasher)
+    await expect(getHash('app', 'p', 'id')).rejects.toThrowError('github.com/NamesMT/shash#recover')
+
+    const old = new SHash({ getSalt: async () => '-', setSalt: async () => {} }, input => hasher(text + input.slice(1)))
+    await expect(old.verifyHash('app', 'p', 'id', oldHash)).resolves.toBeUndefined()
+  })
+})

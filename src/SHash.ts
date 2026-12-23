@@ -72,19 +72,25 @@ export class SHash<I = string> {
   private _getHash = async (salt: string, partition: string, id: I, create = true): Promise<string | undefined> => {
     validParams({ partition, id })
 
-    let statefulSalt = await this.storage.getSalt(partition, id)
+    const statefulSalt = await this.storage.getSalt(partition, id)
+      || (create ? await this.createSalt(partition, id) : undefined)
 
-    if (!statefulSalt) {
-      if (create) {
-        await this.storage.setSalt(partition, id, crypto.randomUUID())
-
-        statefulSalt = await this.storage.getSalt(partition, id)
-      }
-      else {
-        return
-      }
-    }
+    if (!statefulSalt)
+      return
 
     return await this.hasher(`${statefulSalt}${salt}${partition}`)
+  }
+
+  private createSalt = async (partition: string, id: I): Promise<string> => {
+    await this.storage.setSalt(partition, id, crypto.randomUUID())
+
+    // Another process may have replaced it, so use what is stored, not what was written.
+    const stored = await this.storage.getSalt(partition, id)
+    if (!stored) {
+      throw new Error('Salt could not be read back after creating it, the storage must return its own writes. '
+        + 'If it never returned salts, existing data can still be read: https://github.com/NamesMT/shash#recover-data-made-without-a-stored-salt')
+    }
+
+    return stored
   }
 }
