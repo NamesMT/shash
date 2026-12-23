@@ -38,8 +38,10 @@ pnpm run dev             # alias of `pnpm run watch`
 ## Structure
 
 - `src/index.ts` re-exports `SHash` and `SHashStorageInterface` from `src/SHash.ts`; `src/utils.ts` is
-  `validParams`; tests import the source via `#src/*`.
-- `test/index.test.ts` — the only test file, backed by `test/utils/storage/memory.ts`.
+  `validParams` and `safeEqual`; tests import the source via `#src/*`.
+- `test/index.test.ts` covers the API, `test/salt.test.ts` salt creation and races.
+- `test/compat.test.ts` checks hashes made by published versions (`test/fixtures/`). Never regenerate or edit
+  the fixtures: a failure means users' stored values would stop working.
 - `exports`/`main`/`module`/`types` point at `dist/`, `source` at `src/index.ts`.
 - `playground/` — private Vite workspace. Run `pnpm --filter playground dev` to inspect the live TypeScript exports without building dist.
 - `test.yml` tests pushes/PRs on Node 22 (+ Codecov); `release.yml` is the manual release on Node 24.
@@ -52,7 +54,8 @@ pnpm run dev             # alias of `pnpm run watch`
   claiming a change is clean.
 - ESM only: `"type": "module"` with an import-only `exports` map. Do not add a CJS build.
 - Comments are sparse — intent, not mechanics; the public API carries JSDoc. `validParams` requires
-  `id` truthy and every other parameter to be a non-empty string.
+  `id` truthy and every other checked parameter to be a non-empty string. The app salt is not checked:
+  throwing would make data already stored with an empty or missing one unreadable.
 
 ## How to work here
 
@@ -109,5 +112,8 @@ tag on the runner. One-time trusted-publisher setup is in `release.yml`'s header
 - `src/SHash.ts` calls global `crypto.randomUUID()` with no import, relying on Node's webcrypto
   global; that is why `engines.node` is `>=22`.
 - `id` never enters the digest — `_getHash` hashes `${statefulSalt}${salt}${partition}`; `id` only selects the stored salt.
-- `getExistHash` resolves to `undefined` when no salt exists; `verifyExistHash` throws `Hash mismatch` for both a missing and a mismatched key.
+- Hash only with a salt that the caller's own `getSalt` or `setSaltIfAbsent` returned, never one from a concurrent call:
+  one storage object can serve several tenants or transactions.
+- Only `getHash` may write a salt. Replacing one permanently breaks every hash and sencrypt ciphertext made with it.
+- `getExistHash` resolves to `undefined` when no salt exists; `verifyHash` and `verifyExistHash` throw `Hash mismatch` for both a missing and a mismatched key.
 - `dist/` is gitignored and rebuilt by `prepack` before packing or publishing.

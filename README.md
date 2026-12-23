@@ -17,10 +17,9 @@ SHash stores a stateful salt, which means that there is a layer of database/stor
 SHash allows you to specify your additional salt, which could add two layers: hard-coded salt and environment salt.  
 The hashed value is calculated as needed with all the salts and is not stored.  
 
-SHash supports any hashing algorithm, it is recommended to use SHA256 for the balance of security and performance,  
-Do note that SHA256 is NOT SAFE for highly sensitive information like passwords, because it is relatively fast and easier for an attacker to crack your passwords in case of a full breach of all layers.
+**Not for passwords.** Do not use SHash for passwords or anything else a person chooses, whichever hasher you pass. Use Argon2id from a password library and store its full output. SHash is for server-generated tokens and keys.
 
-Note: Hashing algorithm is not included in this package, you can use any hashing algorithm you want.
+The hashing algorithm is not included. Pass a deterministic cryptographic hash such as SHA-256: a hasher that adds its own random salt cannot work here.
 
 ## Features
 - [x] TypeScript ready!
@@ -40,7 +39,7 @@ pnpm install @namesmt/shash
 
 ### Import and use:
 ```ts
-// ESM
+import type { SHashStorageInterface } from '@namesmt/shash'
 import { SHash } from '@namesmt/shash'
 
 /**
@@ -51,31 +50,84 @@ import { SHash } from '@namesmt/shash'
 class MemoryStorage implements SHashStorageInterface {
   store: Record<string, string> = {}
 
-  async getSalt(partition: string, id: string) { return this.store[`${partition}#${id}`] }
+  // Unlike `${partition}#${id}`, this keeps ('a#b', 'c') and ('a', 'b#c') apart.
+  // If you already have stored salts, keep your current key format.
+  key(partition: string, id: string) { return JSON.stringify([partition, id]) }
+
+  async getSalt(partition: string, id: string) { return this.store[this.key(partition, id)] }
   async setSalt(partition: string, id: string, value: string | undefined) {
     if (value === undefined)
-      delete this.store[`${partition}#${id}`]
+      delete this.store[this.key(partition, id)]
     else
-      this.store[`${partition}#${id}`] = value
+      this.store[this.key(partition, id)] = value
+  }
+
+  // Optional, see "Storage" below.
+  atomic = true
+  async setSaltIfAbsent(partition: string, id: string, value: string) {
+    return this.store[this.key(partition, id)] ||= value
   }
 }
 
-// A simple hash function for demo purposes
-function demoHash(str: string) {
-  return `${str}-demohashed`
+async function sha256(input: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-const {
-  getHash, // getHash will create a new salt for the partition and id if it does not exist.
-  getExistHash, // getExistHash only returns the hash if it the stateful salt exists.
-  verifyHash, // verify functions will call get* under-the-hood and then verify it with the given key, throws if it does not match.
-  verifyExistHash,
-  cleanSalt, // cleanSalt will remove the stateful salt for the partition and id.
-} = new SHash(new MemoryStorage(), demoHash) // You could pass in any hashing algorithm
+// Use at least 32 random bytes, and check it before use (see "App salt" below).
+const appSalt = process.env.SECRET_SAUCE
+if (!appSalt)
+  throw new Error('SECRET_SAUCE is not set')
 
-// It is recommended to use a hybrid salt from environment variable and hard-coded like: `salted${env.SECRET_SAUCE}`
-const hash = await getHash('salt', 'partition', 'id')
+const {
+  getHash, // Returns the hash, creating the stateful salt for the partition and id if it does not exist.
+  getExistHash, // Returns the hash only if the stateful salt exists.
+  verifyHash, // Throws if the key does not match or the stateful salt does not exist. Never creates a salt.
+  verifyExistHash, // Same as verifyHash.
+  cleanSalt, // Removes the stateful salt for the partition and id.
+} = new SHash(new MemoryStorage(), sha256)
+
+const hash = await getHash(appSalt, 'partition', 'id')
+await verifyHash(appSalt, 'partition', 'id', hash)
 ```
+
+### App salt
+
+The first argument is your app secret. SHash does **not** check it: `undefined` and `''` are accepted and leave only the stored salt protecting the hash.
+
+Do not build it straight from an environment variable. `` `salted${env.SECRET_SAUCE}` `` becomes `saltedundefined` when the variable is missing, and SHash cannot detect that. Check the variable first, as above.
+
+Changing the app salt changes every hash. If you already use a prefix like `salted`, keep it and only add the check. If hashes were made while the variable was missing, they still verify with the exact value used then, such as `'saltedundefined'`.
+
+### Storage
+
+- Reads must see earlier writes. If a new salt cannot be read back, `getHash` throws.
+- First use of an id is safe within one process, as long as callers share the storage object (and the id object, if ids are objects). Concurrent calls wait for each other, at most 30 seconds in total. If a write takes longer than 10 seconds, others stop waiting for it and the race below is possible.
+- **Several processes or servers:** implement `setSaltIfAbsent` and set `atomic = true` on the storage. Without `atomic`, the method is never called: two processes can create a salt for the same id at the same time, or a stale read can replace a good salt. Hashes made with the lost salt never verify again.
+
+`setSaltIfAbsent(partition, id, value)` must atomically store `value` only if there is no salt, then return the salt that is now stored. A salt cleared by `cleanSalt` counts as no salt.
+
+| storage | how |
+| --- | --- |
+| SQL | `INSERT … ON CONFLICT (partition, id) DO UPDATE SET salt = excluded.salt WHERE salts.salt IS NULL`, then `SELECT` from the primary |
+| Redis | `SET key value NX`, then `GET` |
+| DynamoDB | `PutItem` with `attribute_not_exists`, then a strongly consistent `GetItem` |
+
+### Recover data made without a stored salt
+
+If `getSalt` never returned a salt, versions up to 0.3.9 silently hashed `undefined`, `null` or an empty string in its place, so the stored layer gave no protection. Newer versions throw instead. The old values can still be reproduced:
+
+```ts
+const returned = 'undefined' // what getSalt gave back, as text: 'undefined', 'null' or ''
+
+const old = new SHash(
+  { getSalt: async () => '-', setSalt: async () => {} },
+  input => sha256(returned + input.slice(1)), // replaces the '-'
+)
+await old.verifyHash(appSalt, 'partition', 'id', hash)
+```
+
+For SEncrypt, use the same `getSalt` and hasher to decrypt, then encrypt again with a storage that keeps its salts.
 
 ## Releasing
 
